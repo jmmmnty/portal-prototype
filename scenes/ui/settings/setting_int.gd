@@ -18,10 +18,11 @@ func value_changed( new_value : int )->void:
 	value = new_value
 
 
-func load_value( config : ConfigFile )->void:
+func load_value( config : Dictionary  )->void:
 	# TODO validate this to avoid loading garbage
-	value = config.get_value(variable_group, variable_name)
+	value = config[variable_name]
 	$TextEdit.text = str(value)
+
 
 func _on_text_edit_text_changed() -> void:
 	if $TextEdit.text.is_valid_int():

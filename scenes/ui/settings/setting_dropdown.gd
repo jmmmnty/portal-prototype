@@ -22,13 +22,14 @@ func value_changed( new_value : int )->void:
 	$OptionButton.select(new_value)
 
 
-func load_value( config : ConfigFile )->void:
-	# TODO validate this to avoid loading garbage
-	var new_value : int = config.get_value(variable_group, variable_name)
+func load_value( config : Dictionary )->void:
+	# TODO rewrite this
+	var new_value : int = config[variable_name]
+	
 	if not mapping.is_empty():
 		new_value = mapping.find( new_value )
 		if new_value == -1:
-			push_error("Invalid value %d for %s" % [config.get_value(variable_group, variable_name), variable_name])
+			push_error("Invalid value %d for %s" % [new_value, variable_name])
 	value = new_value
 
 
