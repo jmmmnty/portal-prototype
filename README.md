@@ -1,5 +1,7 @@
-Prototype for oprtals in 2d game.
+Prototype for portals in a 2d game.
 
-Written mostly in Rust.
+The game has completely seamless portals. You should not be able to notice where a portal is at all. Only when you notice that the world does not follow the normal rules of space you realize that portals are in play.
 
-Seamless portals allow travel from one place to another without any discontinuities in movement.
+Collisions through portals work. When two sides of a portal are at different angle the view is semalessly rotated to match.
+
+Made with Godot using Rust.
