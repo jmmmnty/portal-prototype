@@ -1,12 +1,10 @@
 [gd_scene format=3 uid="uid://qube0i1q7p4y"]
 
-[ext_resource type="Script" uid="uid://bclyb2gw1tanx" path="res://scenes/ui/controls.gd" id="1_fp6ub"]
 [ext_resource type="PackedScene" uid="uid://cikesg17egv1s" path="res://scenes/ui/settings/settings_input.tscn" id="2_wqeuo"]
 
 [node name="Controls" type="VBoxContainer" unique_id=946374413]
 offset_right = 76.0
 offset_bottom = 136.0
-script = ExtResource("1_fp6ub")
 metadata/_tab_index = 2
 
 [node name="move_left" parent="." unique_id=1363680189 instance=ExtResource("2_wqeuo")]

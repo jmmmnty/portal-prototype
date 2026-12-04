@@ -1,0 +1,19 @@
+[package]
+name = "rust"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+#godot = "0.5.6"
+godot = {
+    git = "https://github.com/wlsnmrk/godot-rust-gdext",
+    branch = "fix/wasm-variant-alignment",
+    features = ["experimental-wasm", "api-custom", "lazy-function-tables"]
+}
+
+
+[target.x86_64-pc-windows-gnu]
+linker = "x86_64-w64-mingw32-gcc"

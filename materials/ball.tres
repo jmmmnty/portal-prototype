@@ -5,5 +5,3 @@
 [resource]
 resource_local_to_scene = true
 shader = ExtResource("1_jwbyw")
-shader_parameter/quaternion = Vector4(0, 0, 0, 1)
-shader_parameter/tint_color = Color(0.3882353, 0.6627451, 0.83137256, 1)

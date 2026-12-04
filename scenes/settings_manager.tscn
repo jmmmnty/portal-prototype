@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cand2ytdvagoe"]
 
-[ext_resource type="Script" uid="uid://c8rh3wxubrxp" path="res://scenes/settings_manager.gd" id="1_ghynm"]
+[sub_resource type="GDScript" id="GDScript_4bauw"]
 
 [node name="SettingsManager" type="Node" unique_id=1250857497]
-script = ExtResource("1_ghynm")
+script = SubResource("GDScript_4bauw")

@@ -29,8 +29,6 @@ func _on_rebind_pressed() -> void:
 
 
 func key_rebind( new_key : InputEvent )->void:
-	InputMap.action_erase_events(action)
-	InputMap.action_add_event(action, new_key)
-	SettingsManager.set_key( action, new_key )
+	SettingsManagerR.set_keybind( action, new_key )
 	# TODO resolve conflicting keys
 	set_text()

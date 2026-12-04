@@ -67,8 +67,8 @@ size_flags_vertical = 4
 text = "Open user data folder"
 
 [node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/TabContainer/Info/VBoxContainer" unique_id=2107661251]
-clip_contents = false
 custom_minimum_size = Vector2(0, 200)
+clip_contents = false
 layout_mode = 2
 size_flags_vertical = 0
 text = "sdfsdf

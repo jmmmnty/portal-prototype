@@ -1,6 +1,6 @@
-[gd_scene format=3 uid="uid://byxlq7bbvbgk1"]
+[gd_scene format=3 uid="uid://b2pxk1n8cxyyk"]
 
-[ext_resource type="Script" uid="uid://ck38sa5paj7op" path="res://scenes/player/input_component.gd" id="1_jameh"]
+[sub_resource type="GDScript" id="GDScript_287hb"]
 
 [node name="InputComponent" type="Node2D" unique_id=1913460280]
-script = ExtResource("1_jameh")
+script = SubResource("GDScript_287hb")

@@ -14,28 +14,32 @@ func _ready() -> void:
 
 
 func initialize()->void:
+	var config : Dictionary = SettingsManagerR.get_config()
 	for tab : Node in tab_container.get_children():
 		for node : Node in tab.get_children():
 			if node is setting_widget:
-				node.load_value( SettingsManager.configuration )
+				node.load_value( config )
 	pass
 
 
-func construct_config()->ConfigFile:
-	var config := ConfigFile.new()
+func construct_config()->Dictionary:
+	var config := SettingsManagerR.get_config()
+	print( config )
 	for tab : Node in tab_container.get_children():
 		for node : Node in tab.get_children():
 			if node is setting_widget:
-				#print( "%s/%s" %[node.variable_group, node.variable_name], node.value )
-				config.set_value( node.variable_group, node.variable_name, node.value )
+				if node.variable_name == "fractional_scaling":
+					config[node.variable_name] = bool( node.value )
+				else:
+					config[node.variable_name] = node.value 
+	print( config )
 	return config
 
 
 
 func _on_apply_button_pressed() -> void:
 	var config := construct_config()
-	SettingsManager.apply_config( config )
-	SettingsManager.delayed_save()
+	SettingsManagerR.set_config( config )
 
 
 func _on_visibility_changed() -> void:
