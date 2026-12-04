@@ -59,7 +59,7 @@ impl SettingsManagerR {
 
 
 
-        let root = safe_node.get_tree().get_root().unwrap();
+        let root = safe_node.get_tree().get_root();
 
         root.signals().size_changed().connect_other( self, Self::on_window_resized );
         self.apply_timer.set_wait_time( 2.0 );
@@ -85,12 +85,12 @@ impl SettingsManagerR {
 
     fn set_window_size( &self, new_size : Vector2i ) {
         let tree = Engine::singleton().get_main_loop().unwrap().cast::<SceneTree>();
-        tree.get_root().unwrap().set_size( new_size );
+        tree.get_root().set_size( new_size );
     }
 
     fn _get_root() -> Gd<Window> {
         let tree = Engine::singleton().get_main_loop().unwrap().cast::<SceneTree>();
-        let root = tree.get_root().unwrap();
+        let root = tree.get_root();
         return root;
     }
 

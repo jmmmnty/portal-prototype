@@ -48,7 +48,7 @@ impl INode for Autoload {
         let t = self.mouse_hide_timer.clone();
         self.base_mut().add_child(&t);
 
-        self.base().get_tree().get_root().unwrap().signals().size_changed().connect_other( &self.to_gd(), Self::window_size_changed );
+        self.base().get_tree().get_root().signals().size_changed().connect_other( &self.to_gd(), Self::window_size_changed );
         self.window_size_changed()
     }
 
@@ -83,7 +83,7 @@ impl INode for Autoload {
 impl Autoload {
 
     fn window_size_changed( &mut self) {
-        let res = self.base().get_tree().get_root().unwrap().get_size();
+        let res = self.base().get_tree().get_root().get_size();
         ResolutionManaterR::singleton().bind_mut().display_resolution = res;
 
     }

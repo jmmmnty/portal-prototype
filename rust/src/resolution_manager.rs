@@ -80,10 +80,11 @@ impl ResolutionManaterR {
         self.timer.signals().timeout().connect_other( &self.to_gd(), Self::set_to_display2 );
         safe_node.add_child( &self.timer );
 
-        safe_node.get_tree().get_root().unwrap().signals().size_changed().connect_other( &self.to_gd(), Self::delayed_set_size );
+        let get_root = safe_node.get_tree().get_root();
+        get_root.signals().size_changed().connect_other( &self.to_gd(), Self::delayed_set_size );
         SettingsManagerR::singleton().signals().graphics_settings_changed().connect_other(  &self.to_gd(), Self::on_settings_changed );
 
-        self.display_resolution = safe_node.get_tree().get_root().unwrap().get_size();
+        self.display_resolution = safe_node.get_tree().get_root().get_size();
 
         self.set_to_display2( );
 

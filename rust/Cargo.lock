@@ -3,10 +3,18 @@
 version = 4
 
 [[package]]
+name = "aho-corasick"
+version = "1.1.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c982642fa9e8606056828ee9a8505737230110bb1099153c79efe865c59d12ba"
+dependencies = [
+ "memchr",
+]
+
+[[package]]
 name = "gdextension-api"
 version = "0.5.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3489a9e7463353467db3cfe3eb12de31c9b6200e4f928bde4959bf5db5b31d2f"
+source = "git+https://github.com/godot-rust/godot4-prebuilt?branch=release-v0.5#3a0f8c3db2157974b18e14acb1d082ea4b6dcf5c"
 
 [[package]]
 name = "glam"
@@ -17,8 +25,7 @@ checksum = "f70749695b063ecbf6b62949ccccde2e733ec3ecbbd71d467dca4e5c6c97cca0"
 [[package]]
 name = "godot"
 version = "0.5.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ba96a0ad41a2e44b0e8cfa7b92af0e23af1f69469ac3f84d3777967ef14c90cc"
+source = "git+https://github.com/wlsnmrk/godot-rust-gdext?branch=fix%2Fwasm-variant-alignment#30eaa9956182b27783b2ba9eea0952aea68011da"
 dependencies = [
  "godot-core",
  "godot-macros",
@@ -27,23 +34,22 @@ dependencies = [
 [[package]]
 name = "godot-bindings"
 version = "0.5.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2e2ffeedd7b97d594425503b3963eb772e11932068c3c01e1d440bd71af50209"
+source = "git+https://github.com/wlsnmrk/godot-rust-gdext?branch=fix%2Fwasm-variant-alignment#30eaa9956182b27783b2ba9eea0952aea68011da"
 dependencies = [
  "gdextension-api",
+ "regex",
+ "which",
 ]
 
 [[package]]
 name = "godot-cell"
 version = "0.5.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8902909b791acd45474d90882274bb38a1b0b43da5863b7d92e161a7b95db210"
+source = "git+https://github.com/wlsnmrk/godot-rust-gdext?branch=fix%2Fwasm-variant-alignment#30eaa9956182b27783b2ba9eea0952aea68011da"
 
 [[package]]
 name = "godot-codegen"
 version = "0.5.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a749924f046f12bbe674423ac58bebad680e061c81b34d6b2f88c20b413bd19e"
+source = "git+https://github.com/wlsnmrk/godot-rust-gdext?branch=fix%2Fwasm-variant-alignment#30eaa9956182b27783b2ba9eea0952aea68011da"
 dependencies = [
  "godot-bindings",
  "heck",
@@ -55,8 +61,7 @@ dependencies = [
 [[package]]
 name = "godot-core"
 version = "0.5.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7ca3c5dcd5da917ef916a8dc6f94ed0da22a5c37e26643e43021611f7d7f65e2"
+source = "git+https://github.com/wlsnmrk/godot-rust-gdext?branch=fix%2Fwasm-variant-alignment#30eaa9956182b27783b2ba9eea0952aea68011da"
 dependencies = [
  "glam",
  "godot-bindings",
@@ -68,8 +73,7 @@ dependencies = [
 [[package]]
 name = "godot-ffi"
 version = "0.5.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "84a796eeb5f0674e59eaf8803cd56dea152afd481d4571a6286a6e0bdb9dd223"
+source = "git+https://github.com/wlsnmrk/godot-rust-gdext?branch=fix%2Fwasm-variant-alignment#30eaa9956182b27783b2ba9eea0952aea68011da"
 dependencies = [
  "godot-bindings",
  "godot-codegen",
@@ -79,8 +83,7 @@ dependencies = [
 [[package]]
 name = "godot-macros"
 version = "0.5.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "84baa19adf89dbdcef06d82ff126e05eb80cfee56592d34b14d9d2fe5e4a1752"
+source = "git+https://github.com/wlsnmrk/godot-rust-gdext?branch=fix%2Fwasm-variant-alignment#30eaa9956182b27783b2ba9eea0952aea68011da"
 dependencies = [
  "godot-bindings",
  "proc-macro2",
@@ -96,9 +99,15 @@ checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
 
 [[package]]
 name = "libc"
-version = "0.2.189"
+version = "0.2.191"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2"
+checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
+
+[[package]]
+name = "memchr"
+version = "2.8.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 
 [[package]]
 name = "nanoserde"
@@ -134,6 +143,35 @@ dependencies = [
 ]
 
 [[package]]
+name = "regex"
+version = "1.13.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9807af0e638c12e753aa1b4e601791bf2a8f71274023c8bbeec12fc149950857"
+dependencies = [
+ "aho-corasick",
+ "memchr",
+ "regex-automata",
+ "regex-syntax",
+]
+
+[[package]]
+name = "regex-automata"
+version = "0.4.19"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "41d60ef07df457506a0a1a2073112eb4aae5733dbd2813c3da77d1b0fd441158"
+dependencies = [
+ "aho-corasick",
+ "memchr",
+ "regex-syntax",
+]
+
+[[package]]
+name = "regex-syntax"
+version = "0.8.12"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d902046e6a28a1e4c3cab97258a0ce11e994903f01c2d97a9447a0b3df85f4f6"
+
+[[package]]
 name = "rust"
 version = "0.1.0"
 dependencies = [
@@ -142,9 +180,9 @@ dependencies = [
 
 [[package]]
 name = "unicode-ident"
-version = "1.0.24"
+version = "1.0.27"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e6e4313cd5fcd3dad5cafa179702e2b244f760991f45397d14d4ebf38247da75"
+checksum = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
 
 [[package]]
 name = "venial"
@@ -154,4 +192,13 @@ checksum = "9a42528baceab6c7784446df2a10f4185078c39bf73dc614f154353f1a6b1229"
 dependencies = [
  "proc-macro2",
  "quote",
+]
+
+[[package]]
+name = "which"
+version = "8.0.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bae2f2b2b816647a1cab1acc91f5bd20812d53cb344382635ec2181940c8034f"
+dependencies = [
+ "libc",
 ]
